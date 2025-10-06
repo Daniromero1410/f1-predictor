@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Predictor de Carreras F1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@200;400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="f1-container">
+    <!-- Encabezado -->
+    <header class="f1-header">
+      <div class="header-bg"></div>
+      <div class="header-content">
+        <div class="f1-logo">
+          <svg viewBox="0 0 120 50" class="logo-svg">
+            <defs>
+              <linearGradient id="redGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:#E10600"/>
+                <stop offset="100%" style="stop-color:#FF1E00"/>
+              </linearGradient>
+            </defs>
+            <path d="M20,15 L20,35 L50,35 L50,28 L28,28 L28,27 L45,27 L45,20 L28,20 L28,19 L50,19 L50,15 Z" fill="url(#redGrad)"/>
+            <text x="60" y="35" font-size="26" font-weight="900" fill="#fff">1</text>
+          </svg>
+        </div>
+        <div class="header-title">
+          <h1 class="title-main">PREDICTOR DE CARRERAS</h1>
+          <p class="title-sub">PREDICCIÓN DE GANADOR F1</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Información de la carrera -->
+    <section class="race-section">
+      <div class="race-card">
+        <div class="race-header">
+          <span class="round-badge">RONDA {{ race.round }}</span>
+          <div class="race-header-right">
+            <img id="hostFlag" class="host-flag" alt="Bandera del país anfitrión"/>
+            <span class="race-date">{{ race.date }}</span>
+          </div>
+        </div>
+
+        <h2 class="race-name">{{ race.name }}</h2>
+        <p class="race-circuit">{{ race.circuit }}</p>
+
+        <div class="race-stats">
+          <div class="stat-item">
+            <span class="stat-label">VUELTAS</span>
+            <span class="stat-value">{{ race.laps }}</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">UBICACIÓN</span>
+            <span class="stat-value">{{ race.location }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tarjeta de pista -->
+      <div class="track-card">
+        <div class="track-meta">
+          <div class="track-title">MAPA DEL CIRCUITO</div>
+          <div class="track-sub" id="trackSub">{{ race.circuit }} • {{ race.location }}</div>
+        </div>
+        <div class="track-map-wrap">
+          <img id="trackMapImg" class="track-map" alt="Mapa del circuito"/>
+        </div>
+      </div>
+    </section>
+
+    <!-- Botón de predicción -->
+    <section class="action-section">
+      <button class="predict-btn" id="predictBtn" onclick="runPrediction()">
+        <span class="btn-inner">
+          <span class="btn-icon">▶</span>
+          <span class="btn-text">PREDECIR GANADOR</span>
+          <span class="btn-icon">◀</span>
+        </span>
+      </button>
+    </section>
+
+    <!-- Cargando -->
+    <div class="loading-overlay" id="loadingOverlay">
+      <div class="loading-content">
+        <div class="f1-spinner"></div>
+        <p class="loading-text">ANALIZANDO DATOS DE LA CARRERA...</p>
+      </div>
+    </div>
+
+    <!-- Resultados -->
+    <section class="results-section" id="resultsSection">
+      <div class="results-header">
+        <h3 class="results-title">
+          <span class="title-red">CLASIFICACIÓN</span> PREDICHA
+        </h3>
+      </div>
+      <div class="ranking-grid" id="rankingGrid"></div>
+    </section>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
